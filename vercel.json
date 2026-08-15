@@ -1,0 +1,3 @@
+{
+  "buildCommand": "node scripts/copy-cesium-assets.mjs && next build"
+}

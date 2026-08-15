@@ -23,11 +23,15 @@ export function Hero() {
             <span className="cursor-blink ml-1 inline-block text-accent">_</span>
           </p>
 
-          <h1 className="mt-5 text-[1.65rem] font-semibold leading-[1.2] tracking-tight text-text sm:text-4xl sm:leading-[1.15] lg:text-[2.6rem]">
+          <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-text sm:text-5xl lg:text-[3.4rem]">
             {profile.headline}
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          <p className="mt-5 max-w-lg text-lg leading-snug text-text/80 sm:text-xl">
+            {profile.subhead}
+          </p>
+
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-muted">
             {profile.pitch}
           </p>
 

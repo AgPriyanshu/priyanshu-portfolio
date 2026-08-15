@@ -13,18 +13,15 @@ export const profile = {
   headshot: "/priyanshu-agarwal.jpg",
   headshotWebp: "/priyanshu-agarwal.webp",
   resume: "/priyanshu-agarwal-resume.pdf",
-  // Headline: the outcome, not the job title.
-  headline:
-    "I build AI products end to end — LLM orchestration, distributed backends, and the cloud infrastructure under them.",
+  // Headline: one claim, short enough to read in a glance.
+  headline: "I build AI products end to end.",
+  // What "end to end" actually covers.
+  subhead:
+    "LLM orchestration, distributed backends, and the cloud infrastructure under them.",
   // The line that actually sells.
   pitch:
-    "Founding engineer at Aereo — built the platform from scratch, scaled it to multiple enterprise clients, and now lead a team of 10 engineers across web, mobile, and platform.",
-  credentials: [
-    "5+ years",
-    "Aereo SDE-3",
-    "Granted patent",
-    "Bengaluru, India — remote-friendly",
-  ],
+    "Founding engineer at Aereo — took the platform from zero to enterprise scale. Now leading 10 engineers.",
+  credentials: ["Bengaluru, India", "Remote-friendly"],
 } as const;
 
 export const links = {

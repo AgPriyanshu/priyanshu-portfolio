@@ -1,0 +1,407 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  nodes,
+  connections,
+  deliveryTargets,
+  type SiteNode,
+} from "@/content/infrastructure";
+import { NodePanel } from "./node-panel";
+import "cesium/Build/Cesium/Widgets/widgets.css";
+
+declare global {
+  interface Window {
+    CESIUM_BASE_URL?: string;
+  }
+}
+
+const NODE_COLOR: Record<SiteNode["kind"], string> = {
+  primary: "#f5a623",
+  processing: "#ffd28a",
+  edge: "#8ab6ff",
+};
+
+// Server-rack footprint and height in meters, by node kind. Sized against the
+// default camera altitude so a rack reads as a small marker, not a landmark.
+const NODE_SIZE: Record<SiteNode["kind"], { width: number; height: number }> = {
+  primary: { width: 70000, height: 150000 },
+  processing: { width: 54000, height: 108000 },
+  edge: { width: 54000, height: 108000 },
+};
+
+type LonLat = { lat: number; lon: number };
+
+// Point at parameter t along an arc between two coordinates, lifted at the
+// midpoint so the arc reads as a connection rather than a chord through the
+// globe. Shared by the static dashed links and the animated tile packets.
+function arcPointAt(
+  Cesium: typeof import("cesium"),
+  from: LonLat,
+  to: LonLat,
+  t: number,
+) {
+  const distance = Math.hypot(to.lat - from.lat, to.lon - from.lon);
+  const peak = 120000 + distance * 22000;
+
+  return Cesium.Cartesian3.fromDegrees(
+    from.lon + (to.lon - from.lon) * t,
+    from.lat + (to.lat - from.lat) * t,
+    Math.sin(t * Math.PI) * peak,
+  );
+}
+
+// Draws a small square glyph with a lighter inset, so a traveling packet
+// reads as a map tile rather than a generic dot. Built on a canvas rather
+// than an image asset, since it's just a few flat rectangles.
+function buildTileGlyph(): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = 16;
+  canvas.height = 16;
+
+  const ctx = canvas.getContext("2d");
+
+  if (ctx) {
+    ctx.fillStyle = "#f5a623";
+    ctx.fillRect(0, 0, 16, 16);
+    ctx.fillStyle = "#fff3da";
+    ctx.fillRect(3, 3, 10, 10);
+  }
+
+  return canvas;
+}
+
+// Generic person silhouette: a head circle plus rounded shoulders, so field
+// sites read as anonymous end users rather than named, identifiable places.
+function buildUserGlyph(): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = 20;
+  canvas.height = 20;
+
+  const ctx = canvas.getContext("2d");
+
+  if (ctx) {
+    ctx.fillStyle = "#d8dbe3";
+    ctx.beginPath();
+    ctx.arc(10, 6.5, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(4, 19);
+    ctx.lineTo(4, 15);
+    ctx.quadraticCurveTo(4, 10.5, 10, 10.5);
+    ctx.quadraticCurveTo(16, 10.5, 16, 15);
+    ctx.lineTo(16, 19);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  return canvas;
+}
+
+function arcPositions(Cesium: typeof import("cesium"), from: LonLat, to: LonLat) {
+  const segments = 48;
+  const positions: import("cesium").Cartesian3[] = [];
+
+  for (let i = 0; i <= segments; i += 1) {
+    positions.push(arcPointAt(Cesium, from, to, i / segments));
+  }
+
+  return positions;
+}
+
+// Builds a small procedural server-rack marker: a striped chassis box (reading
+// as rack units) topped with a tapered beacon light colored by node kind.
+// Built from primitives rather than an imported glTF, so there is no external
+// model asset to source, license, or fail to load.
+function addServerMarker(
+  Cesium: typeof import("cesium"),
+  viewer: import("cesium").Viewer,
+  node: SiteNode,
+) {
+  const { width, height } = NODE_SIZE[node.kind];
+  const beaconHeight = height * 0.32;
+  const beaconRadius = width * 0.24;
+  const accent = Cesium.Color.fromCssColorString(NODE_COLOR[node.kind]);
+
+  const groundPosition = Cesium.Cartesian3.fromDegrees(node.lon, node.lat, 0);
+  const orientation = Cesium.Transforms.headingPitchRollQuaternion(
+    groundPosition,
+    new Cesium.HeadingPitchRoll(0, 0, 0),
+  );
+
+  const chassisPosition = Cesium.Cartesian3.fromDegrees(node.lon, node.lat, height / 2);
+
+  viewer.entities.add({
+    id: node.id,
+    position: chassisPosition,
+    orientation,
+    box: {
+      dimensions: new Cesium.Cartesian3(width, width, height),
+      material: new Cesium.StripeMaterialProperty({
+        evenColor: Cesium.Color.fromCssColorString("#4a505c"),
+        oddColor: Cesium.Color.fromCssColorString("#282c34"),
+        repeat: 5,
+        orientation: Cesium.StripeOrientation.HORIZONTAL,
+      }),
+      outline: true,
+      outlineColor: Cesium.Color.fromCssColorString("#15161a"),
+    },
+    label: {
+      text: node.name,
+      font: "500 13px ui-sans-serif, system-ui, sans-serif",
+      fillColor: Cesium.Color.fromCssColorString("#ededef"),
+      showBackground: true,
+      backgroundColor: Cesium.Color.fromCssColorString("#141416").withAlpha(0.85),
+      backgroundPadding: new Cesium.Cartesian2(8, 5),
+      pixelOffset: new Cesium.Cartesian2(
+        node.labelOffset?.[0] ?? 0,
+        node.labelOffset?.[1] ?? -32,
+      ),
+      verticalOrigin: node.labelOffset
+        ? Cesium.VerticalOrigin.CENTER
+        : Cesium.VerticalOrigin.BOTTOM,
+      disableDepthTestDistance: Number.POSITIVE_INFINITY,
+    },
+  });
+
+  // A separate entity so its position can sit above the chassis; suffixed id
+  // so a click on the beacon still resolves back to the parent node below.
+  viewer.entities.add({
+    id: `${node.id}__beacon`,
+    position: Cesium.Cartesian3.fromDegrees(node.lon, node.lat, height + beaconHeight / 2),
+    orientation,
+    cylinder: {
+      length: beaconHeight,
+      topRadius: beaconRadius * 0.35,
+      bottomRadius: beaconRadius,
+      material: new Cesium.ColorMaterialProperty(accent),
+    },
+  });
+}
+
+export default function InfrastructureGlobe() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState<SiteNode | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const container = containerRef.current;
+
+    if (!container) return;
+
+    let viewer: import("cesium").Viewer | undefined;
+    let disposed = false;
+
+    async function boot() {
+      window.CESIUM_BASE_URL = "/cesium";
+      const Cesium = await import("cesium");
+
+      if (disposed || !container) return;
+
+      viewer = new Cesium.Viewer(container, {
+        baseLayer: false,
+        animation: false,
+        timeline: false,
+        geocoder: false,
+        homeButton: false,
+        sceneModePicker: false,
+        baseLayerPicker: false,
+        navigationHelpButton: false,
+        fullscreenButton: false,
+        selectionIndicator: false,
+        infoBox: false,
+        creditContainer: document.createElement("div"),
+      });
+
+      const { scene, camera } = viewer;
+
+      // Cesium's clock defaults to shouldAnimate: false when the Animation
+      // widget is disabled, which would freeze the tile-delivery packets
+      // (their position is driven by elapsed clock time) even though the
+      // dash-pattern flow keeps moving via its own frame counter.
+      viewer.clock.shouldAnimate = true;
+
+      // CARTO Dark Matter (no-labels), built on OpenStreetMap data: publicly
+      // served, no API key, standard Web Mercator slippy tiles. The
+      // no-labels variant keeps the base map free of place names so the six
+      // node labels stay the only text on the globe. Requires attribution,
+      // rendered by NodePanel's sibling credit line below.
+      const darkMatter = new Cesium.UrlTemplateImageryProvider({
+        url: "https://basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}.png",
+        credit: "© OpenStreetMap contributors © CARTO",
+        maximumLevel: 18,
+      });
+
+      scene.imageryLayers.addImageryProvider(darkMatter);
+
+      scene.globe.baseColor = Cesium.Color.fromCssColorString("#050508");
+      scene.globe.showGroundAtmosphere = false;
+      scene.globe.enableLighting = false;
+      scene.backgroundColor = Cesium.Color.TRANSPARENT;
+      if (scene.skyBox) scene.skyBox.show = false;
+      if (scene.sun) scene.sun.show = false;
+      if (scene.moon) scene.moon.show = false;
+
+      if (scene.skyAtmosphere) {
+        scene.skyAtmosphere.show = true;
+        scene.skyAtmosphere.hueShift = 0.55;
+        scene.skyAtmosphere.saturationShift = -0.4;
+        scene.skyAtmosphere.brightnessShift = -0.35;
+      }
+
+      scene.screenSpaceCameraController.enableTilt = false;
+      scene.screenSpaceCameraController.minimumZoomDistance = 800000;
+      scene.screenSpaceCameraController.maximumZoomDistance = 14000000;
+
+      if (disposed) return;
+
+      // Marching-ants flow along each link by rotating a 16-bit dash pattern.
+      // Advanced only every few frames, well below the render rate, so the
+      // flow reads as a steady pulse rather than a flicker.
+      let frame = 0;
+      let tick = 0;
+      const dashPattern = new Cesium.CallbackProperty(() => {
+        const base = 0b1111000011110000;
+        const shift = tick % 16;
+        return ((base >>> shift) | (base << (16 - shift))) & 0xffff;
+      }, false);
+
+      const nodeById = new Map(nodes.map((node) => [node.id, node]));
+
+      for (const [fromId, toId] of connections) {
+        const from = nodeById.get(fromId);
+        const to = nodeById.get(toId);
+
+        if (!from || !to) continue;
+
+        viewer.entities.add({
+          polyline: {
+            positions: arcPositions(Cesium, from, to),
+            width: 1.6,
+            material: new Cesium.PolylineDashMaterialProperty({
+              color: Cesium.Color.fromCssColorString("#f5a623").withAlpha(0.75),
+              gapColor: Cesium.Color.TRANSPARENT,
+              dashLength: 18,
+              dashPattern,
+            }),
+          },
+        });
+      }
+
+      for (const node of nodes) {
+        addServerMarker(Cesium, viewer, node);
+      }
+
+      // Field sites receiving rendered tiles: an anonymous user marker (no
+      // place name, by request) and a tile packet looping from its source.
+      const tileImage = buildTileGlyph();
+      const userImage = buildUserGlyph();
+      const clockStart = Cesium.JulianDate.clone(viewer.clock.currentTime);
+
+      for (const target of deliveryTargets) {
+        const source = nodeById.get(target.sourceNodeId);
+
+        if (!source) continue;
+
+        viewer.entities.add({
+          position: Cesium.Cartesian3.fromDegrees(target.lon, target.lat),
+          billboard: {
+            image: userImage,
+            width: 16,
+            height: 16,
+            disableDepthTestDistance: Number.POSITIVE_INFINITY,
+          },
+        });
+
+        // Two packets per route, offset half a cycle apart, so a delivery is
+        // always mid-flight rather than one packet appearing to teleport back.
+        const durationSeconds = 3.4;
+
+        for (const phase of [0, 0.5]) {
+          viewer.entities.add({
+            position: new Cesium.CallbackPositionProperty((time) => {
+              const elapsed = Cesium.JulianDate.secondsDifference(
+                time ?? clockStart,
+                clockStart,
+              );
+              const t = (((elapsed / durationSeconds) + phase) % 1 + 1) % 1;
+
+              return arcPointAt(Cesium, source, target, t);
+            }, false),
+            billboard: {
+              image: tileImage,
+              width: 12,
+              height: 12,
+              disableDepthTestDistance: Number.POSITIVE_INFINITY,
+            },
+          });
+        }
+      }
+
+      viewer.clock.onTick.addEventListener(() => {
+        frame += 1;
+
+        if (frame % 5 === 0) {
+          tick += 1;
+        }
+      });
+
+      const handler = new Cesium.ScreenSpaceEventHandler(scene.canvas);
+
+      handler.setInputAction((movement: { position: import("cesium").Cartesian2 }) => {
+        const picked = scene.pick(movement.position);
+        const id: string | undefined = picked?.id?.id;
+        const baseId = id?.replace(/__beacon$/, "");
+        const node = baseId ? nodeById.get(baseId) : undefined;
+
+        setSelected(node ?? null);
+      }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+
+      // Framed so Delhi (28.6N) and Chennai (13N) both stay comfortably in view.
+      camera.setView({
+        destination: Cesium.Cartesian3.fromDegrees(80, 14, 9000000),
+      });
+      camera.flyTo({
+        destination: Cesium.Cartesian3.fromDegrees(80, 20.5, 5400000),
+        duration: 2.4,
+      });
+
+      setReady(true);
+    }
+
+    boot();
+
+    return () => {
+      disposed = true;
+      viewer?.destroy();
+    };
+  }, []);
+
+  return (
+    <div className="infrastructure-globe relative overflow-hidden rounded-xl border border-line bg-ink">
+      <div
+        ref={containerRef}
+        className="h-[420px] w-full sm:h-[520px] lg:h-[600px]"
+        role="application"
+        aria-label="Interactive 3D globe showing distributed processing infrastructure across India"
+      />
+
+      {!ready ? (
+        <div className="absolute inset-0 flex items-center justify-center bg-ink">
+          <p className="font-mono text-xs text-muted">Loading globe…</p>
+        </div>
+      ) : null}
+
+      {/* Cesium's own credit UI is redirected to a detached container above
+          (it renders over the canvas by default), but the CARTO/OSM basemap
+          still requires visible attribution, so it's rendered here instead.
+          Placed before NodePanel so the open panel stacks above it. */}
+      <p className="pointer-events-none absolute bottom-2 right-3 font-mono text-[10px] text-muted/70">
+        © OpenStreetMap contributors © CARTO
+      </p>
+
+      <NodePanel node={selected} onClose={() => setSelected(null)} />
+    </div>
+  );
+}

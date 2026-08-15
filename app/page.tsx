@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero";
 import { ProofBar } from "@/components/proof-bar";
 import { Services } from "@/components/services";
+import { InfrastructureSection } from "@/components/infrastructure-section";
 import { SelectedWork } from "@/components/selected-work";
 import { Experience } from "@/components/experience";
 import { PatentStrip } from "@/components/patent-strip";
@@ -13,6 +14,7 @@ export default function Home() {
       <Hero />
       <ProofBar />
       <Services />
+      <InfrastructureSection />
       <SelectedWork />
       <Experience />
       <PatentStrip />

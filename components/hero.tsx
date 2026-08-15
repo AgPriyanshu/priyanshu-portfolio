@@ -68,7 +68,9 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-portrait flex flex-col items-center gap-8 lg:items-end">
+        {/* Centered rather than right-aligned: the circle and the hexagon have
+            different widths, so flush-right would leave them on different axes. */}
+        <div className="hero-portrait flex flex-col items-center gap-8">
           <div className="relative">
             <div
               aria-hidden

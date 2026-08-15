@@ -25,8 +25,8 @@ export const profile = {
 } as const;
 
 export const links = {
-  github: "https://github.com/", // TODO(priyanshu): real GitHub URL
-  linkedin: "https://linkedin.com/in/", // TODO(priyanshu): real LinkedIn URL
+  github: "https://github.com/AgPriyanshu",
+  linkedin: "https://www.linkedin.com/in/priyanshu-agarwal-17b806161/",
   toptal: "", // TODO(priyanshu): Toptal profile URL once live
   call: "", // TODO(priyanshu): Cal.com or similar booking link
 } as const;

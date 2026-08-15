@@ -212,6 +212,7 @@ export default function InfrastructureGlobe() {
   const [selected, setSelected] = useState<SiteNode | null>(null);
   const [ready, setReady] = useState(false);
   const [touring, setTouring] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const tourCancelledRef = useRef(false);
 
   useEffect(() => {
@@ -230,6 +231,21 @@ export default function InfrastructureGlobe() {
     tourCancelledRef.current = false;
 
     async function boot() {
+      // Fire-and-forget below (no caller awaits boot()); without this, any
+      // throw here — a bad WebGL context, a blocked asset, whatever —
+      // becomes a silent unhandled rejection and the loading state never
+      // clears, with no visible signal of what went wrong.
+      try {
+        await bootGlobe();
+      } catch (err) {
+        console.error("Infrastructure globe failed to load:", err);
+        if (!disposed) {
+          setError(err instanceof Error ? err.message : String(err));
+        }
+      }
+    }
+
+    async function bootGlobe() {
       window.CESIUM_BASE_URL = "/cesium";
       const Cesium = await import("cesium");
 
@@ -502,9 +518,17 @@ export default function InfrastructureGlobe() {
         aria-label="Interactive 3D globe showing distributed processing infrastructure across India"
       />
 
-      {!ready ? (
+      {!ready && !error ? (
         <div className="absolute inset-0 flex items-center justify-center bg-ink">
           <p className="font-mono text-xs text-muted">Loading globe…</p>
+        </div>
+      ) : null}
+
+      {error ? (
+        <div className="absolute inset-0 flex items-center justify-center bg-ink px-6 text-center">
+          <p className="font-mono text-xs text-muted">
+            Couldn&apos;t load the globe: {error}
+          </p>
         </div>
       ) : null}
 

@@ -99,6 +99,79 @@ function buildUserGlyph(): HTMLCanvasElement {
   return canvas;
 }
 
+// Draws the front face of a rack cabinet: side rails, stacked rack units with
+// vent slits, and status LEDs lit in the node's accent. Used as the box
+// material so the chassis reads as actual hardware at a glance, rather than
+// the flat stripe pattern it replaces. Cached per kind — six nodes share three
+// textures.
+const rackTextures = new Map<SiteNode["kind"], HTMLCanvasElement>();
+
+function rackTexture(kind: SiteNode["kind"]): HTMLCanvasElement {
+  const cached = rackTextures.get(kind);
+
+  if (cached) return cached;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 256;
+
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) return canvas;
+
+  const accent = NODE_COLOR[kind];
+
+  ctx.fillStyle = "#191c22";
+  ctx.fillRect(0, 0, 128, 256);
+
+  // Vertical mounting rails down both edges, framing the units between them.
+  ctx.fillStyle = "#2f3540";
+  ctx.fillRect(0, 0, 11, 256);
+  ctx.fillRect(117, 0, 11, 256);
+
+  const unitHeight = 26;
+  const gap = 3;
+
+  for (let i = 0; i < 9; i += 1) {
+    const y = 8 + i * (unitHeight + gap);
+
+    ctx.fillStyle = "#252a33";
+    ctx.fillRect(13, y, 102, unitHeight);
+
+    // A one-pixel highlight along the top edge fakes a bevel, so stacked
+    // units stay readable as separate boxes once the texture is minified.
+    ctx.fillStyle = "#39404c";
+    ctx.fillRect(13, y, 102, 1);
+
+    ctx.fillStyle = "#14171c";
+
+    for (let slit = 0; slit < 5; slit += 1) {
+      ctx.fillRect(20, y + 7 + slit * 3, 52, 2);
+    }
+
+    // Every third unit runs dark, breaking the repeat so the stack doesn't
+    // read as one uniform grid.
+    if (i % 3 !== 2) {
+      ctx.fillStyle = accent;
+      ctx.fillRect(96, y + 9, 4, 4);
+      ctx.fillStyle = "#5d6572";
+      ctx.fillRect(104, y + 9, 4, 4);
+    }
+  }
+
+  // Depth falloff toward the base, so the cabinet doesn't read as flat.
+  const shade = ctx.createLinearGradient(0, 0, 0, 256);
+  shade.addColorStop(0, "rgba(255,255,255,0.05)");
+  shade.addColorStop(0.45, "rgba(0,0,0,0)");
+  shade.addColorStop(1, "rgba(0,0,0,0.4)");
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, 128, 256);
+
+  rackTextures.set(kind, canvas);
+
+  return canvas;
+}
+
 function arcPositions(Cesium: typeof import("cesium"), from: LonLat, to: LonLat) {
   const segments = 48;
   const positions: import("cesium").Cartesian3[] = [];
@@ -110,8 +183,9 @@ function arcPositions(Cesium: typeof import("cesium"), from: LonLat, to: LonLat)
   return positions;
 }
 
-// Builds a small procedural server-rack marker: a striped chassis box (reading
-// as rack units) topped with a tapered beacon light colored by node kind.
+// Builds a procedural server-rack marker: a texture-mapped cabinet, a wider
+// top plate that caps the silhouette, a glowing accent light bar standing in
+// for a status light, and a soft footprint glow anchoring it to the map.
 // Built from primitives rather than an imported glTF, so there is no external
 // model asset to source, license, or fail to load.
 function addServerMarker(
@@ -120,8 +194,9 @@ function addServerMarker(
   node: SiteNode,
 ) {
   const { width, height } = NODE_SIZE[node.kind];
-  const beaconHeight = height * 0.32;
-  const beaconRadius = width * 0.24;
+  const depth = width * 0.85;
+  const plateHeight = height * 0.05;
+  const barHeight = height * 0.035;
   const accent = Cesium.Color.fromCssColorString(NODE_COLOR[node.kind]);
 
   const groundPosition = Cesium.Cartesian3.fromDegrees(node.lon, node.lat, 0);
@@ -132,17 +207,28 @@ function addServerMarker(
 
   const chassisPosition = Cesium.Cartesian3.fromDegrees(node.lon, node.lat, height / 2);
 
+  // Sits at ground level under the cabinet, reading as spill from the rack's
+  // own lighting. Also widens the click target on a small marker.
+  viewer.entities.add({
+    id: `${node.id}__pad`,
+    position: groundPosition,
+    ellipse: {
+      semiMajorAxis: width * 1.7,
+      semiMinorAxis: width * 1.7,
+      material: new Cesium.ColorMaterialProperty(accent.withAlpha(0.12)),
+      outline: true,
+      outlineColor: accent.withAlpha(0.34),
+    },
+  });
+
   viewer.entities.add({
     id: node.id,
     position: chassisPosition,
     orientation,
     box: {
-      dimensions: new Cesium.Cartesian3(width, width, height),
-      material: new Cesium.StripeMaterialProperty({
-        evenColor: Cesium.Color.fromCssColorString("#4a505c"),
-        oddColor: Cesium.Color.fromCssColorString("#282c34"),
-        repeat: 5,
-        orientation: Cesium.StripeOrientation.HORIZONTAL,
+      dimensions: new Cesium.Cartesian3(width, depth, height),
+      material: new Cesium.ImageMaterialProperty({
+        image: rackTexture(node.kind),
       }),
       outline: true,
       outlineColor: Cesium.Color.fromCssColorString("#15161a"),
@@ -165,16 +251,33 @@ function addServerMarker(
     },
   });
 
-  // A separate entity so its position can sit above the chassis; suffixed id
-  // so a click on the beacon still resolves back to the parent node below.
+  // Separate entities so each can sit at its own height above the chassis;
+  // suffixed ids so a click on any of them still resolves back to the parent
+  // node below.
   viewer.entities.add({
-    id: `${node.id}__beacon`,
-    position: Cesium.Cartesian3.fromDegrees(node.lon, node.lat, height + beaconHeight / 2),
+    id: `${node.id}__plate`,
+    position: Cesium.Cartesian3.fromDegrees(node.lon, node.lat, height + plateHeight / 2),
     orientation,
-    cylinder: {
-      length: beaconHeight,
-      topRadius: beaconRadius * 0.35,
-      bottomRadius: beaconRadius,
+    box: {
+      dimensions: new Cesium.Cartesian3(width * 1.08, depth * 1.08, plateHeight),
+      material: new Cesium.ColorMaterialProperty(
+        Cesium.Color.fromCssColorString("#3b414d"),
+      ),
+      outline: true,
+      outlineColor: Cesium.Color.fromCssColorString("#15161a"),
+    },
+  });
+
+  viewer.entities.add({
+    id: `${node.id}__light`,
+    position: Cesium.Cartesian3.fromDegrees(
+      node.lon,
+      node.lat,
+      height + plateHeight + barHeight / 2,
+    ),
+    orientation,
+    box: {
+      dimensions: new Cesium.Cartesian3(width * 0.5, depth * 0.5, barHeight),
       material: new Cesium.ColorMaterialProperty(accent),
     },
   });
@@ -422,7 +525,7 @@ export default function InfrastructureGlobe() {
       handler.setInputAction((movement: { position: import("cesium").Cartesian2 }) => {
         const picked = scene.pick(movement.position);
         const id: string | undefined = picked?.id?.id;
-        const baseId = id?.replace(/__beacon$/, "");
+        const baseId = id?.replace(/__[a-z]+$/, "");
         const node = baseId ? nodeById.get(baseId) : undefined;
 
         setSelected(node ?? null);
@@ -468,9 +571,18 @@ export default function InfrastructureGlobe() {
         const entity = viewer.entities.getById(node.id);
 
         if (entity) {
+          // A steep, face-on approach flattens the rack into a square — all
+          // you see is its top plate. Dropping the pitch toward the horizon
+          // and swinging the heading off-axis puts the camera on a corner, so
+          // two faces and the full height read at once and the cabinet lands
+          // as a solid rather than a tile.
           await viewer.flyTo(entity, {
             duration: 1.8,
-            offset: new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-50), 900000),
+            offset: new Cesium.HeadingPitchRange(
+              Cesium.Math.toRadians(35),
+              Cesium.Math.toRadians(-26),
+              820000,
+            ),
           });
         }
 

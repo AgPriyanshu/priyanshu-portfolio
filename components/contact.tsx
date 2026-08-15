@@ -1,12 +1,23 @@
+import { Mail, Star, FileText, type LucideIcon } from "lucide-react";
 import { profile, links } from "@/content/site";
 import { Section } from "@/components/ui/section";
+import { GithubMark, LinkedinMark } from "@/components/ui/icons";
 
-const CHANNELS = [
-  { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-  { label: "Toptal", value: "View profile", href: links.toptal, external: true },
-  { label: "GitHub", value: "AgPriyanshu", href: links.github, external: true },
-  { label: "LinkedIn", value: "Connect", href: links.linkedin, external: true },
-  { label: "Résumé", value: "Download PDF", href: profile.resume, download: true },
+type ChannelIcon = LucideIcon | typeof GithubMark;
+
+const CHANNELS: {
+  label: string;
+  value: string;
+  href: string;
+  icon: ChannelIcon;
+  external?: boolean;
+  download?: boolean;
+}[] = [
+  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
+  { label: "Toptal", value: "View profile", href: links.toptal, icon: Star, external: true },
+  { label: "GitHub", value: "AgPriyanshu", href: links.github, icon: GithubMark, external: true },
+  { label: "LinkedIn", value: "Connect", href: links.linkedin, icon: LinkedinMark, external: true },
+  { label: "Résumé", value: "Download PDF", href: profile.resume, icon: FileText, download: true },
 ];
 
 export function Contact() {
@@ -51,7 +62,8 @@ export function Contact() {
         <dl className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
           {CHANNELS.map((channel) => (
             <div key={channel.label}>
-              <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
+              <dt className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted">
+                <channel.icon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
                 {channel.label}
               </dt>
               <dd className="mt-1.5 text-sm">

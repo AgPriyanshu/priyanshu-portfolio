@@ -143,20 +143,30 @@ export const NODE_KIND_LABEL: Record<SiteNode["kind"], string> = {
   edge: "Edge deployment",
 };
 
-// Field sites receiving rendered tiles, animated as packets flowing from the
-// nearest node whose written role actually matches the site: Jamshedpur and
-// Singrauli mirror the steel and mining case studies; Ahmedabad is served by
-// the primary region directly.
+// Anonymous end users, one per node, positioned as a small offset from their
+// serving node rather than at a real distant city — every server visibly
+// ships tiles to someone, and the delivery line stays short and legible
+// instead of crossing half the map. Offsets point away from the node cluster
+// each one sits in, so the line doesn't cross the backbone links fanning
+// through Mumbai.
 export type DeliveryTarget = {
   id: string;
-  name: string;
-  lat: number;
-  lon: number;
   sourceNodeId: string;
+  offset: readonly [deltaLon: number, deltaLat: number];
 };
 
+// Offsets are ~220-250km (well past the requested 100km minimum) — at the
+// globe's default zoom, anything under ~150km reads as touching the server
+// icon, so a modest-looking degree offset is deceptively small on screen.
+// Mumbai and Chennai are coastal; their offsets point inland rather than out
+// to sea.
 export const deliveryTargets: readonly DeliveryTarget[] = [
-  { id: "jamshedpur", name: "Jamshedpur", lat: 22.8046, lon: 86.2029, sourceNodeId: "delhi" },
-  { id: "singrauli", name: "Singrauli", lat: 24.1997, lon: 82.6739, sourceNodeId: "kolkata" },
-  { id: "ahmedabad", name: "Ahmedabad", lat: 23.0225, lon: 72.5714, sourceNodeId: "mumbai" },
+  { id: "mumbai-user", sourceNodeId: "mumbai", offset: [0.54, -1.92] },
+  { id: "bengaluru-user", sourceNodeId: "bengaluru", offset: [-0.36, -1.98] },
+  { id: "hyderabad-user", sourceNodeId: "hyderabad", offset: [2.16, 0.9] },
+  { id: "chennai-user", sourceNodeId: "chennai", offset: [-1.02, -1.72] },
+  // East rather than north: Delhi's own label sits above the node, and a
+  // northward offset put the user marker directly behind it.
+  { id: "delhi-user", sourceNodeId: "delhi", offset: [2.1, 0.2] },
+  { id: "kolkata-user", sourceNodeId: "kolkata", offset: [2.16, 0.54] },
 ];

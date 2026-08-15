@@ -1,7 +1,6 @@
 // Single source of truth for every fact on the site. Edit here, not in components.
 
-// TODO(priyanshu): fill these in. Placeholders are clearly marked and must not ship.
-export const SITE_URL = "https://priyanshuagarwal.dev";
+export const SITE_URL = "https://priyanshu-portfolio.site";
 
 export const profile = {
   name: "Priyanshu Agarwal",

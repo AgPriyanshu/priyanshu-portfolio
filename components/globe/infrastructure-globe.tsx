@@ -293,19 +293,37 @@ export default function InfrastructureGlobe() {
         addServerMarker(Cesium, viewer, node);
       }
 
-      // Field sites receiving rendered tiles: an anonymous user marker (no
-      // place name, by request) and a tile packet looping from its source.
+      // Field sites receiving rendered tiles: one anonymous user per node,
+      // positioned as a short offset from its server so the delivery line
+      // stays legible next to the backbone links rather than crossing them.
       const tileImage = buildTileGlyph();
       const userImage = buildUserGlyph();
       const clockStart = Cesium.JulianDate.clone(viewer.clock.currentTime);
+      const deliveryColor = Cesium.Color.fromCssColorString("#8ab6ff");
 
       for (const target of deliveryTargets) {
         const source = nodeById.get(target.sourceNodeId);
 
         if (!source) continue;
 
+        const userPos: LonLat = {
+          lon: source.lon + target.offset[0],
+          lat: source.lat + target.offset[1],
+        };
+
+        // Solid blue line, distinct from the amber dashed backbone links, so
+        // "server to server" and "server to user" read as two different
+        // kinds of connection at a glance.
         viewer.entities.add({
-          position: Cesium.Cartesian3.fromDegrees(target.lon, target.lat),
+          polyline: {
+            positions: arcPositions(Cesium, source, userPos),
+            width: 1.2,
+            material: new Cesium.ColorMaterialProperty(deliveryColor.withAlpha(0.55)),
+          },
+        });
+
+        viewer.entities.add({
+          position: Cesium.Cartesian3.fromDegrees(userPos.lon, userPos.lat),
           billboard: {
             image: userImage,
             width: 16,
@@ -327,7 +345,7 @@ export default function InfrastructureGlobe() {
               );
               const t = (((elapsed / durationSeconds) + phase) % 1 + 1) % 1;
 
-              return arcPointAt(Cesium, source, target, t);
+              return arcPointAt(Cesium, source, userPos, t);
             }, false),
             billboard: {
               image: tileImage,

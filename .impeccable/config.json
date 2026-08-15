@@ -1,0 +1,45 @@
+{
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "rgb(255 176 32 / 0.55)",
+        "createdAt": "2026-08-15T09:51:36.291Z",
+        "reason": "mid-redesign: phosphor-glow opacity variant of the new --color-phosphor token; DESIGN.md is rewritten from the built world at finish per new-work.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "3.3rem",
+        "createdAt": "2026-08-15T09:52:55.168Z",
+        "reason": "mid-redesign: hero display size on the new Oswald display ramp; DESIGN.md rewritten from the built world at finish"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "10px",
+        "createdAt": "2026-08-15T09:56:47.394Z",
+        "reason": "mid-redesign: micro channel-index label size in the new instrument type ramp; documented at finish"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "2px",
+        "createdAt": "2026-08-15T11:12:12.840Z",
+        "reason": "pre-existing focus-ring radius in the original kept design, predates this session; documentation gap in DESIGN.md's rounded scale, not new drift"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#ffffff",
+        "createdAt": "2026-08-15T11:13:44.008Z",
+        "reason": "pre-existing hero grid-wash gradient in the original kept design, predates this session"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "13px",
+        "createdAt": "2026-08-15T11:28:42.961Z",
+        "reason": "intentional: flip-card back-face body copy on mobile, sized down from text-sm to fit the fixed card height without overflow"
+      }
+    ]
+  }
+}

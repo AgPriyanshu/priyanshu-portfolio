@@ -93,12 +93,12 @@ export const experience = [
     period: "Jul 2024 - Present",
     location: "Bengaluru, Karnataka",
     summary:
-      "Lead engineering execution across Aereo Cloud Web, Aereo Go Mobile, and the Infrastructure Platform team, covering 10 engineers plus a Data Science team, driving architecture, technical direction, and cross-functional delivery.",
+      "Lead engineering execution across the web platform, mobile, and infrastructure pods, covering 10 engineers plus a Data Science team, driving architecture, technical direction, and cross-functional delivery.",
     highlights: [
-      "Led and shipped Aereo Go v1, the company's first dedicated mobile product, from inception to production launch.",
-      "Architected Aereo Cloud-in-a-Box for secure air-gapped enterprise deployments on Kubernetes-based on-premise infrastructure.",
+      "Led and shipped the company's first dedicated mobile product, from inception to production launch.",
+      "Architected a self-contained platform package for secure air-gapped enterprise deployments on Kubernetes-based on-premise infrastructure.",
       "Built production AI assistant workflows using LangChain, LangGraph, and RAG pipelines over geospatial datasets.",
-      "Established structured onboarding through Aereo LMS; conducted interviews and mentored engineers across SDE-1 to SDE-3 and DevOps hiring pipelines.",
+      "Established structured onboarding through an internal learning platform; conducted interviews and mentored engineers across SDE-1 to SDE-3 and DevOps hiring pipelines.",
     ],
   },
   {
@@ -126,7 +126,7 @@ export const experience = [
       "Unblocked a major steel enterprise deployment with self-hosted geospatial delivery satisfying government data residency requirements.",
       "Built terrain tile generation systems, COG generators, MBTiles extraction workflows, and vector tile servers.",
       "Designed foundational event-driven AWS Batch job orchestration systems.",
-      "Architected foundational frontend systems adopted as team-wide engineering standards; published the team's first private npm module (@aus-platform/cesium).",
+      "Architected foundational frontend systems adopted as team-wide engineering standards; published the team's first shared internal frontend module.",
     ],
   },
   {

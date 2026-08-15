@@ -11,7 +11,7 @@
   --color-accent: #f5a623;
   --color-accent-dim: #7a5312;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-jet), ui-monospace, SFMono-Regular, monospace;
 
   --spacing-section: 7rem;
@@ -55,13 +55,68 @@ body {
   animation: cursor-blink 1.1s steps(1) infinite;
 }
 
+/* Hero entrance: each direct child fades and lifts in on load, staggered via
+   an inline animation-delay per element. */
+@keyframes fade-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-in {
+  animation: fade-up-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Typewriter reveal for the hero's prompt line: a clip-path wipe timed in
+   discrete character steps (see hero.tsx's inline animation-timing-function,
+   set to the exact character count) rather than a generic fade. */
+@keyframes type-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.type-reveal {
+  animation-name: type-reveal;
+  animation-duration: 1s;
+  animation-delay: 0.3s;
+  animation-fill-mode: both;
+}
+
+/* A thin scroll-position readout under the nav — the page as instrument,
+   not a decorative loading bar. See ui/scroll-progress.tsx. */
+.scroll-progress-track {
+  height: 2px;
+  background: var(--color-line);
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .cursor-blink {
+  .cursor-blink,
+  .hero-in,
+  .type-reveal {
     animation: none;
+    opacity: 1;
+    clip-path: none;
+    transform: none;
   }
 
   *,

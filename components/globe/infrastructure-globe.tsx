@@ -180,10 +180,39 @@ function addServerMarker(
   });
 }
 
+// Resolves once a flyTo completes; a cancelled or superseded flight never
+// calls `complete`, so callers race this against the tour's own cancellation
+// flag rather than relying on this promise alone to settle in time.
+function flyToAsync(
+  camera: import("cesium").Camera,
+  options: Parameters<import("cesium").Camera["flyTo"]>[0],
+) {
+  return new Promise<void>((resolve) => {
+    camera.flyTo({ ...options, complete: () => resolve() });
+  });
+}
+
+// A cancellable dwell: resolves early, within one poll interval, once
+// `cancelledRef` flips — so a mid-tour click stops the show promptly rather
+// than finishing out the current node's dwell time.
+function wait(ms: number, cancelledRef: { current: boolean }) {
+  return new Promise<void>((resolve) => {
+    const start = Date.now();
+    const id = setInterval(() => {
+      if (cancelledRef.current || Date.now() - start >= ms) {
+        clearInterval(id);
+        resolve();
+      }
+    }, 150);
+  });
+}
+
 export default function InfrastructureGlobe() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<SiteNode | null>(null);
   const [ready, setReady] = useState(false);
+  const [touring, setTouring] = useState(false);
+  const tourCancelledRef = useRef(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -192,6 +221,13 @@ export default function InfrastructureGlobe() {
 
     let viewer: import("cesium").Viewer | undefined;
     let disposed = false;
+
+    // Strict Mode double-invokes this effect in dev (mount, cleanup, mount
+    // again). The cleanup below sets this ref's flag, and the ref survives
+    // both invocations — reset it here or the throwaway first mount's
+    // cleanup permanently cancels the tour before the real mount's tour
+    // even starts.
+    tourCancelledRef.current = false;
 
     async function boot() {
       window.CESIUM_BASE_URL = "/cesium";
@@ -376,25 +412,86 @@ export default function InfrastructureGlobe() {
         setSelected(node ?? null);
       }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
+      // Any real pointer/wheel contact on the canvas ends the guided tour and
+      // hands control back — checked between tour steps, not by cancelling
+      // an in-flight camera.flyTo (which would fight the user's own gesture).
+      const endTour = () => {
+        tourCancelledRef.current = true;
+      };
+      scene.canvas.addEventListener("pointerdown", endTour, { passive: true });
+      scene.canvas.addEventListener("wheel", endTour, { passive: true });
+
       // Framed so Delhi (28.6N) and Chennai (13N) both stay comfortably in view.
       camera.setView({
         destination: Cesium.Cartesian3.fromDegrees(80, 14, 9000000),
       });
-      camera.flyTo({
+
+      setReady(true);
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      await flyToAsync(camera, {
         destination: Cesium.Cartesian3.fromDegrees(80, 20.5, 5400000),
         duration: 2.4,
       });
 
-      setReady(true);
+      // Reduced motion gets the establishing shot above and stops there —
+      // an unrequested flight through six more camera moves is exactly the
+      // kind of motion that setting exists to suppress.
+      if (disposed || reduceMotion || tourCancelledRef.current) return;
+
+      setTouring(true);
+
+      for (const node of nodes) {
+        if (tourCancelledRef.current || disposed) break;
+
+        // viewer.flyTo(entity) frames that entity's own bounding sphere —
+        // camera.flyTo(destination) instead places the *eye* at the given
+        // point, so a node's own coordinates plus a shallow pitch looked
+        // past it toward the horizon rather than at it.
+        const entity = viewer.entities.getById(node.id);
+
+        if (entity) {
+          await viewer.flyTo(entity, {
+            duration: 1.8,
+            offset: new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-50), 900000),
+          });
+        }
+
+        if (tourCancelledRef.current || disposed) break;
+
+        setSelected(node);
+        await wait(3200, tourCancelledRef);
+      }
+
+      if (!disposed) setTouring(false);
+
+      if (!disposed && !tourCancelledRef.current) {
+        setSelected(null);
+        await flyToAsync(camera, {
+          destination: Cesium.Cartesian3.fromDegrees(80, 20.5, 5400000),
+          duration: 2.2,
+        });
+      }
     }
 
     boot();
 
     return () => {
       disposed = true;
+      tourCancelledRef.current = true;
       viewer?.destroy();
     };
   }, []);
+
+  // Closing the panel mid-tour is as much a "give me control" signal as
+  // touching the map — end the tour rather than letting it reopen the panel
+  // on the next node a moment later.
+  function handlePanelClose() {
+    tourCancelledRef.current = true;
+    setTouring(false);
+    setSelected(null);
+  }
 
   return (
     <div className="infrastructure-globe relative overflow-hidden rounded-xl border border-line bg-ink">
@@ -419,7 +516,15 @@ export default function InfrastructureGlobe() {
         © OpenStreetMap contributors © CARTO
       </p>
 
-      <NodePanel node={selected} onClose={() => setSelected(null)} />
+      {touring ? (
+        // Top-right: the node panel occupies top-left from sm: up, so this
+        // is the one corner it never overlaps at any breakpoint.
+        <p className="pointer-events-none absolute right-3 top-3 rounded-full border border-line bg-ink/80 px-3 py-1 font-mono text-[10px] text-muted backdrop-blur">
+          Touring the deployment · click to explore
+        </p>
+      ) : null}
+
+      <NodePanel node={selected} onClose={handlePanelClose} />
     </div>
   );
 }

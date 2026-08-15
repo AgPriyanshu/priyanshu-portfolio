@@ -19,7 +19,7 @@ export function SelectedWork() {
           <Reveal key={item.slug} delay={index * 60}>
             <Link
               href={`/work/${item.slug}`}
-              className="work-card group flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition-colors hover:border-accent/60"
+              className="work-card group flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition-all duration-200 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_16px_32px_-16px_rgb(0_0_0_/_0.6)]"
             >
               <div className="flex items-baseline justify-between gap-4">
                 <span className="font-mono text-2xl font-semibold text-accent">
@@ -43,7 +43,12 @@ export function SelectedWork() {
                 ))}
               </div>
 
-              <span className="mt-5 font-mono text-xs text-accent">Read case study →</span>
+              <span className="mt-5 inline-flex items-center gap-1 font-mono text-xs text-accent">
+                Read case study
+                <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                  →
+                </span>
+              </span>
             </Link>
           </Reveal>
         ))}

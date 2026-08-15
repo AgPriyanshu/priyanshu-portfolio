@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/content/site";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 const NAV_ITEMS = [
   { href: "/#services", label: "Services" },
@@ -10,7 +11,7 @@ const NAV_ITEMS = [
 
 export function SiteNav() {
   return (
-    <header className="site-nav sticky top-0 z-50 border-b border-line/70 bg-ink/80 backdrop-blur-md">
+    <header className="site-nav sticky top-0 z-50 bg-ink/80 backdrop-blur-md">
       <nav className="mx-auto flex w-full max-w-[1100px] items-center justify-between px-6 py-4">
         <Link
           href="/"
@@ -41,6 +42,7 @@ export function SiteNav() {
           </Link>
         </div>
       </nav>
+      <ScrollProgress />
     </header>
   );
 }

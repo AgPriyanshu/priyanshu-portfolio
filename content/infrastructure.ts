@@ -29,13 +29,13 @@ export const nodes: readonly SiteNode[] = [
     lon: 72.8777,
     kind: "primary",
     summary:
-      "Primary AWS region. API services, the job control plane, and the authoritative tile store all live here.",
+      "Primary cloud region. API services, job orchestration, and the authoritative tile store all live here.",
     pipeline: [
-      { key: "ecs", service: "ECS", role: "Django API and tile services behind an ALB" },
-      { key: "batch", service: "AWS Batch", role: "Submits and schedules processing jobs" },
-      { key: "s3", service: "S3", role: "Source imagery, COGs, and rendered tile pyramids" },
-      { key: "db", service: "RDS + PostGIS", role: "Scene metadata, footprints, tile index" },
-      { key: "tiles", service: "Tile output", role: "MBTiles and vector tiles served to clients" },
+      { key: "api", service: "API layer", role: "Serves the public API and tile requests" },
+      { key: "jobs", service: "Job orchestration", role: "Schedules and tracks processing jobs" },
+      { key: "storage", service: "Object storage", role: "Source imagery and rendered tile pyramids" },
+      { key: "db", service: "Spatial database", role: "Scene metadata, footprints, tile index" },
+      { key: "tiles", service: "Tile output", role: "Vector and raster tiles served to clients" },
     ],
   },
   {
@@ -47,12 +47,12 @@ export const nodes: readonly SiteNode[] = [
     kind: "processing",
     labelOffset: [-46, 6],
     summary:
-      "Photogrammetry compute. Workflows of 50,000+ high-resolution images stream directly from S3, with no EFS caching tier.",
+      "Photogrammetry compute. Processes large batches of high-resolution imagery into terrain and raster output.",
     pipeline: [
-      { key: "batch", service: "AWS Batch", role: "Array jobs across spot compute" },
-      { key: "workers", service: "Worker pool", role: "Multiprocessing and threaded terrain workers" },
-      { key: "s3", service: "S3 streaming", role: "Direct object streaming, no intermediate cache" },
-      { key: "cog", service: "COG generator", role: "Cloud-optimized GeoTIFF and orthomosaic output" },
+      { key: "jobs", service: "Job orchestration", role: "Distributes work across a compute cluster" },
+      { key: "workers", service: "Worker pool", role: "Parallel image-processing workers" },
+      { key: "storage", service: "Object storage", role: "Imagery input and processed output" },
+      { key: "process", service: "Image processing", role: "Orthomosaic and terrain generation" },
       { key: "tiles", service: "Tile generation", role: "Terrain and raster tile pyramids" },
     ],
   },
@@ -64,13 +64,12 @@ export const nodes: readonly SiteNode[] = [
     lon: 78.4867,
     kind: "processing",
     labelOffset: [44, -4],
-    summary:
-      "Secondary processing capacity. Absorbs overflow from large orthomosaic runs that previously failed at 50GB+.",
+    summary: "Secondary processing capacity, absorbing overflow from large processing runs.",
     pipeline: [
-      { key: "batch", service: "AWS Batch", role: "Overflow queue for large scenes" },
-      { key: "workers", service: "Worker pool", role: "Chunked processing of 50GB+ orthomosaics" },
-      { key: "s3", service: "S3", role: "Intermediate and final artifact storage" },
-      { key: "db", service: "PostGIS", role: "Job state and scene indexing" },
+      { key: "jobs", service: "Job orchestration", role: "Overflow queue for large scenes" },
+      { key: "workers", service: "Worker pool", role: "Chunked processing of large imagery sets" },
+      { key: "storage", service: "Object storage", role: "Intermediate and final artifact storage" },
+      { key: "db", service: "Spatial database", role: "Job state and scene indexing" },
       { key: "tiles", service: "Tile output", role: "Written back to the primary tile store" },
     ],
   },
@@ -84,10 +83,9 @@ export const nodes: readonly SiteNode[] = [
     summary:
       "Self-hosted enterprise deployment. Satisfies government data residency requirements, so imagery never leaves the customer's network.",
     pipeline: [
-      { key: "k8s", service: "Kubernetes", role: "Cloud-in-a-Box on customer hardware" },
-      { key: "manager", service: "CloudManager", role: "Abstract factory over AWS, Azure, and K8s" },
-      { key: "storage", service: "Object storage", role: "On-premise S3-compatible store" },
-      { key: "db", service: "PostGIS", role: "Local scene and tile index" },
+      { key: "orchestration", service: "Container orchestration", role: "Runs the platform on customer-managed hardware" },
+      { key: "storage", service: "Object storage", role: "On-premise, self-hosted store" },
+      { key: "db", service: "Spatial database", role: "Local scene and tile index" },
       { key: "tiles", service: "Tile server", role: "Vector tiles served inside the customer network" },
     ],
   },
@@ -101,10 +99,9 @@ export const nodes: readonly SiteNode[] = [
     summary:
       "Air-gapped mining deployment. No outbound internet at runtime, so the full platform ships to the site.",
     pipeline: [
-      { key: "k8s", service: "Kubernetes", role: "Fully air-gapped cluster" },
-      { key: "batch", service: "Job runner", role: "Local processing queue, no cloud control plane" },
+      { key: "orchestration", service: "Container orchestration", role: "Fully air-gapped cluster" },
+      { key: "jobs", service: "Job runner", role: "Local processing queue" },
       { key: "storage", service: "Object storage", role: "On-premise artifact store" },
-      { key: "db", service: "PostGIS", role: "Survey and terrain metadata" },
       { key: "tiles", service: "Tile server", role: "Terrain tiles for offline survey clients" },
     ],
   },
@@ -119,9 +116,9 @@ export const nodes: readonly SiteNode[] = [
     summary:
       "Tile delivery edge. Caches rendered pyramids close to survey teams working in the field.",
     pipeline: [
-      { key: "cdn", service: "CloudFront", role: "Edge cache for rendered tiles" },
-      { key: "s3", service: "S3 origin", role: "Tile pyramid origin in the primary region" },
-      { key: "tiles", service: "Vector tiles", role: "MBTiles extraction and vector tile serving" },
+      { key: "cdn", service: "Edge cache", role: "Caches rendered tiles close to users" },
+      { key: "origin", service: "Storage origin", role: "Tile pyramid origin in the primary region" },
+      { key: "tiles", service: "Tile serving", role: "Vector and raster tiles served to clients" },
     ],
   },
 ];

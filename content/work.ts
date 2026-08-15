@@ -36,7 +36,7 @@ export const work: readonly WorkItem[] = [
         heading: "What I built in the first year",
         bullets: [
           "Foundational frontend architecture, later adopted as the team-wide engineering standard.",
-          "The team's first private npm module (@aus-platform/cesium) for scalable geospatial frontend development.",
+          "The team's first shared internal frontend module for scalable geospatial rendering.",
           "Terrain tile generation systems, COG generators, MBTiles extraction workflows, and vector tile servers, benchmarking EC2 instance types for the performance-per-cost tradeoff rather than guessing.",
           "Foundational event-driven AWS Batch job orchestration, and an S3-to-S3 export Lambda enabling ORI/DSM data portability across processing and analytics platforms.",
         ],
@@ -47,7 +47,7 @@ export const work: readonly WorkItem[] = [
       },
       {
         heading: "Shipping a second product on top",
-        body: "In 2024 I led and shipped Aereo Go v1, the company's first dedicated mobile product, coordinating backend, mobile, and DevOps teams from inception through production launch. Same pattern as the platform itself: no existing product, a cross-functional team, and a launch date.",
+        body: "In 2024 I led and shipped the company's first dedicated mobile product, coordinating backend, mobile, and DevOps teams from inception through production launch. Same pattern as the platform itself: no existing product, a cross-functional team, and a launch date.",
       },
       {
         heading: "Why this matters if you're hiring",
@@ -56,8 +56,8 @@ export const work: readonly WorkItem[] = [
     ],
   },
   {
-    slug: "cloud-in-a-box",
-    title: "Cloud-in-a-Box: air-gapped enterprise deployment",
+    slug: "air-gapped-deployment",
+    title: "Air-gapped enterprise deployment",
     kind: "technical",
     teaser:
       "Enterprise customers who could not touch the public cloud still needed the full platform. So it had to ship to them.",
@@ -79,9 +79,9 @@ export const work: readonly WorkItem[] = [
       },
       {
         heading: "What I built",
-        body: "I architected and delivered Aereo Cloud-in-a-Box: a Kubernetes-based on-premise deployment with cloud-agnostic runtime abstractions. The centerpiece is a CloudManager abstract factory that unifies AWS, Azure, and Kubernetes integrations behind a single backend interface, so application code targets one contract and the deployment target becomes configuration rather than a code path.",
+        body: "I architected and delivered a self-contained, Kubernetes-based on-premise deployment package with cloud-agnostic runtime abstractions. The centerpiece is a cloud abstraction layer that unifies AWS, Azure, and Kubernetes integrations behind a single backend interface, so application code targets one contract and the deployment target becomes configuration rather than a code path.",
         bullets: [
-          "CloudManager abstract factory unifying three cloud backends behind one interface.",
+          "A cloud abstraction layer unifying three cloud backends behind one interface.",
           "Kubernetes-based on-premise infrastructure replacing managed cloud services.",
           "Cloud-agnostic runtime abstractions that removed direct platform coupling from application code.",
         ],
@@ -126,7 +126,7 @@ export const work: readonly WorkItem[] = [
       },
       {
         heading: "Result",
-        body: "I led a cross-functional team of 6 engineers and a Data Science team to deliver the HRA and Smart Detect AI features end to end. Both run in production, including for customers with no cloud connectivity at all.",
+        body: "I led a cross-functional team of 6 engineers and a Data Science team to deliver two AI features end to end: automated hazard and risk analysis, and an object-detection workflow. Both run in production, including for customers with no cloud connectivity at all.",
       },
     ],
   },
@@ -217,21 +217,21 @@ export const work: readonly WorkItem[] = [
     sections: [
       {
         heading: "Scope",
-        body: "At SDE-3 I lead engineering execution across three pods (Aereo Cloud Web, Aereo Go Mobile, and the Infrastructure Platform team) covering 10 engineers plus a Data Science team. That means owning architecture and technical direction across backend, frontend, and platform simultaneously, and being accountable for cross-functional delivery rather than for my own output alone.",
+        body: "At SDE-3 I lead engineering execution across three pods (web platform, mobile, and infrastructure) covering 10 engineers plus a Data Science team. That means owning architecture and technical direction across backend, frontend, and platform simultaneously, and being accountable for cross-functional delivery rather than for my own output alone.",
       },
       {
         heading: "How I actually run a team",
         bullets: [
           "Architecture and technical direction set explicitly, so engineers can make local decisions without waiting on me.",
-          "Cross-functional delivery coordinated across backend, mobile, frontend, DevOps, and Data Science. The Aereo Go launch ran this way end to end.",
+          "Cross-functional delivery coordinated across backend, mobile, frontend, DevOps, and Data Science. The mobile product launch ran this way end to end.",
           "Hiring and interviewing across both SDE and DevOps pipelines.",
-          "Structured onboarding built through Aereo LMS, so ramp-up does not depend on who happens to be free that week.",
+          "Structured onboarding built through an internal learning platform, so ramp-up does not depend on who happens to be free that week.",
           "Mentoring across the SDE-1 to SDE-3 range, including engineers who have since taken ownership of their own areas.",
         ],
       },
       {
         heading: "Still hands-on",
-        body: "The leadership scope has not replaced the engineering. In the same period I architected Cloud-in-a-Box, built the production LangGraph and RAG workflows, and shipped Aereo Go v1. I lead teams as someone who is still writing and reviewing the code, which is usually what clients mean when they say they want a technical lead rather than a manager.",
+        body: "The leadership scope has not replaced the engineering. In the same period I architected the air-gapped deployment package, built the production LangGraph and RAG workflows, and shipped the company's first mobile product. I lead teams as someone who is still writing and reviewing the code, which is usually what clients mean when they say they want a technical lead rather than a manager.",
       },
       {
         heading: "What this looks like for you",

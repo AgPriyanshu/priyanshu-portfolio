@@ -1,0 +1,13 @@
+import { chromium } from "playwright";
+const SP = process.argv[2];
+const b = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = [];
+p.on("pageerror", (e) => errs.push(String(e.stack || e.message || e).slice(0, 800)));
+p.on("console", (m) => { if (m.type() === "error") errs.push("CONSOLE: " + m.text().slice(0, 500)); });
+await p.goto("http://localhost:3000/#infrastructure", { waitUntil: "networkidle", timeout: 30000 });
+await p.waitForTimeout(9000);
+await p.screenshot({ path: `${SP}/local-globe-check.png` });
+console.log("=== LOCAL ERRORS ===");
+console.log(errs.length ? errs.join("\n---\n") : "none");
+await b.close();

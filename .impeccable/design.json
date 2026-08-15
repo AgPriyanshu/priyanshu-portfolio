@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-15T09:18:41Z",
+  "title": "Design System: priyanshuagarwal.dev",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Near-black Ink",
+        "canonical": "oklch(9% 0.004 250)",
+        "tonalRamp": [
+          "oklch(9% 0.004 250)",
+          "oklch(14% 0.004 250)",
+          "oklch(19% 0.004 250)",
+          "oklch(26% 0.005 250)",
+          "oklch(35% 0.006 250)",
+          "oklch(50% 0.006 250)",
+          "oklch(70% 0.005 250)",
+          "oklch(93% 0.003 250)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Console Surface",
+        "canonical": "oklch(14% 0.004 250)",
+        "tonalRamp": [
+          "oklch(9% 0.004 250)",
+          "oklch(14% 0.004 250)",
+          "oklch(19% 0.004 250)",
+          "oklch(26% 0.005 250)",
+          "oklch(35% 0.006 250)",
+          "oklch(50% 0.006 250)",
+          "oklch(70% 0.005 250)",
+          "oklch(93% 0.003 250)"
+        ]
+      },
+      "surface-hi": {
+        "role": "neutral",
+        "displayName": "Console Surface, Elevated",
+        "canonical": "oklch(17% 0.005 250)",
+        "tonalRamp": [
+          "oklch(9% 0.004 250)",
+          "oklch(14% 0.004 250)",
+          "oklch(19% 0.004 250)",
+          "oklch(26% 0.005 250)",
+          "oklch(35% 0.006 250)",
+          "oklch(50% 0.006 250)",
+          "oklch(70% 0.005 250)",
+          "oklch(93% 0.003 250)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(25% 0.005 250)",
+        "tonalRamp": [
+          "oklch(9% 0.004 250)",
+          "oklch(14% 0.004 250)",
+          "oklch(19% 0.004 250)",
+          "oklch(26% 0.005 250)",
+          "oklch(35% 0.006 250)",
+          "oklch(50% 0.006 250)",
+          "oklch(70% 0.005 250)",
+          "oklch(93% 0.003 250)"
+        ]
+      },
+      "line-hi": {
+        "role": "neutral",
+        "displayName": "Hairline, Strong",
+        "canonical": "oklch(32% 0.006 250)",
+        "tonalRamp": [
+          "oklch(9% 0.004 250)",
+          "oklch(14% 0.004 250)",
+          "oklch(19% 0.004 250)",
+          "oklch(26% 0.005 250)",
+          "oklch(35% 0.006 250)",
+          "oklch(50% 0.006 250)",
+          "oklch(70% 0.005 250)",
+          "oklch(93% 0.003 250)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Signal Text",
+        "canonical": "oklch(93% 0.003 250)",
+        "tonalRamp": [
+          "oklch(9% 0.004 250)",
+          "oklch(14% 0.004 250)",
+          "oklch(19% 0.004 250)",
+          "oklch(26% 0.005 250)",
+          "oklch(35% 0.006 250)",
+          "oklch(50% 0.006 250)",
+          "oklch(70% 0.005 250)",
+          "oklch(93% 0.003 250)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Quiet Text",
+        "canonical": "oklch(60% 0.006 265)",
+        "tonalRamp": [
+          "oklch(9% 0.004 250)",
+          "oklch(14% 0.004 250)",
+          "oklch(19% 0.004 250)",
+          "oklch(26% 0.005 250)",
+          "oklch(35% 0.006 250)",
+          "oklch(50% 0.006 250)",
+          "oklch(70% 0.005 250)",
+          "oklch(93% 0.003 250)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Terminal Amber",
+        "canonical": "oklch(78% 0.16 68)",
+        "tonalRamp": [
+          "oklch(20% 0.05 55)",
+          "oklch(32% 0.08 58)",
+          "oklch(44% 0.11 60)",
+          "oklch(56% 0.14 63)",
+          "oklch(68% 0.16 66)",
+          "oklch(78% 0.16 68)",
+          "oklch(86% 0.13 72)",
+          "oklch(94% 0.06 78)"
+        ]
+      },
+      "accent-dim": {
+        "role": "primary",
+        "displayName": "Terminal Amber, Dim",
+        "canonical": "oklch(38% 0.09 60)",
+        "tonalRamp": [
+          "oklch(20% 0.05 55)",
+          "oklch(32% 0.08 58)",
+          "oklch(44% 0.11 60)",
+          "oklch(56% 0.14 63)",
+          "oklch(68% 0.16 66)",
+          "oklch(78% 0.16 68)",
+          "oklch(86% 0.13 72)",
+          "oklch(94% 0.06 78)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only, once per page." },
+      "headline": { "displayName": "Headline", "purpose": "Section <h2> titles." },
+      "title": { "displayName": "Title", "purpose": "Card and entry <h3> titles." },
+      "body": { "displayName": "Body", "purpose": "Paragraph copy and section intros." },
+      "label": { "displayName": "Label / Mono", "purpose": "Eyebrows, meta, dates, tags, the terminal prompt line. Uppercase, wide tracking." }
+    },
+    "shadows": [
+      { "name": "portrait", "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)", "purpose": "The one true drop shadow in the system, reserved for the hero headshot." },
+      { "name": "ambient-accent-glow", "value": "0 0 64px 24px rgb(245 166 35 / 0.10)", "purpose": "Soft amber glow behind the hero portrait, simulated via a blurred circle rather than a real shadow. The system's one atmospheric effect." }
+    ],
+    "motion": [
+      { "name": "cursor-blink", "value": "cursor-blink 1.1s steps(1) infinite", "purpose": "Blinking terminal cursor glyph after the hero's prompt text." },
+      { "name": "type-reveal", "value": "clip-path inset wipe, 1s, steps(N, end) where N = character count, delay 0.3s", "purpose": "Typewriter reveal of the hero's role text, timed in discrete character steps rather than a smooth wipe." },
+      { "name": "hero-in", "value": "fade-up-in: opacity/translateY(12px), 0.7s cubic-bezier(0.16,1,0.3,1), staggered 0.9s-1.5s per element", "purpose": "Hero copy (headline, subhead, pitch, credentials, CTAs) enters staggered on load, after the prompt line types in." },
+      { "name": "count-up", "value": "requestAnimationFrame, ~900ms ease-out-cubic, fires once on scroll into view via IntersectionObserver", "purpose": "Proof-bar metric values count up from 0 to their real value once, read as a live instrument settling rather than a static stat." },
+      { "name": "scroll-progress", "value": "scaleX transform driven by scroll position, rAF-throttled", "purpose": "Thin readout under the nav tracking scroll position through the page, replacing the nav's static bottom border." },
+      { "name": "card-hover-lift", "value": "translateY(-4px) + soft shadow, 200ms, alongside the existing border-color shift", "purpose": "Service and work cards lift slightly on hover in addition to the border escalation." },
+      { "name": "reveal-on-scroll", "value": "opacity/translateY(16px), 700ms ease-out, staggered ~50-60ms per sibling", "purpose": "Section content fades and lifts in as it enters the viewport; respects prefers-reduced-motion." },
+      { "name": "hover-transition", "value": "color/background/opacity/border-color 150-200ms", "purpose": "Default Tailwind transition-colors / transition-opacity used on every interactive element." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call-to-action (\"Book a call\", \"Hire me\"). Amber fill, no border.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Book a call</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; background: #f5a623; color: #0a0a0b; border-radius: 6px; padding: 10px 20px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; transition: opacity 0.2s; } .ds-btn-primary:hover, .ds-btn-primary:focus-visible { opacity: 0.9; } .ds-btn-primary:focus-visible { outline: 2px solid #f5a623; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Lower-emphasis action alongside a primary CTA (\"View work\", \"Email me\").",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">View work</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; background: transparent; color: #ededef; border: 1px solid #34343a; border-radius: 6px; padding: 10px 20px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color 0.2s, color 0.2s; } .ds-btn-secondary:hover, .ds-btn-secondary:focus-visible { border-color: #f5a623; color: #f5a623; }"
+    },
+    {
+      "name": "Work Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Case-study/service entry card: mono metric, title, teaser, tag chips, link cue.",
+      "html": "<a class=\"ds-card-work\" href=\"#\"><div class=\"ds-card-work-top\"><span class=\"ds-card-work-metric\">90%</span><span class=\"ds-card-work-metric-label\">AWS COST REDUCTION</span></div><h3 class=\"ds-card-work-title\">Redesigning distributed pipelines</h3><p class=\"ds-card-work-body\">A short teaser sentence about the case study.</p><span class=\"ds-card-work-cta\">Read case study →</span></a>",
+      "css": ".ds-card-work { display: flex; flex-direction: column; height: 100%; background: #141416; border: 1px solid #26262a; border-radius: 8px; padding: 24px; text-decoration: none; transition: border-color 0.2s; } .ds-card-work:hover { border-color: rgb(245 166 35 / 0.6); } .ds-card-work-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; } .ds-card-work-metric { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 24px; font-weight: 600; color: #f5a623; } .ds-card-work-metric-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; color: #8a8a93; } .ds-card-work-title { margin-top: 20px; font-family: Archivo, sans-serif; font-size: 18px; font-weight: 600; color: #ededef; } .ds-card-work-body { margin-top: 10px; flex: 1; font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.6; color: #8a8a93; } .ds-card-work-cta { margin-top: 20px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #f5a623; }"
+    },
+    {
+      "name": "Tag Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Display-only tech/skill tag, non-interactive.",
+      "html": "<span class=\"ds-chip\">LangChain</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; background: #141416; border: 1px solid #26262a; border-radius: 9999px; padding: 4px 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #8a8a93; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Top nav item; brand mark is mono, links are body-weight and never take the accent color (reserved for the CTA chip).",
+      "html": "<a class=\"ds-nav-link\" href=\"#\">Work</a>",
+      "css": ".ds-nav-link { font-family: Archivo, sans-serif; font-size: 14px; color: #8a8a93; text-decoration: none; transition: color 0.2s; } .ds-nav-link:hover { color: #ededef; }"
+    },
+    {
+      "name": "Timeline Item",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Signature component: vertical hairline rail with an amber-ringed dot marking each experience entry.",
+      "html": "<li class=\"ds-timeline-item\"><span class=\"ds-timeline-dot\"></span><h3 class=\"ds-timeline-title\">Senior SDE · Aereo</h3><span class=\"ds-timeline-period\">Jul 2024 - Present</span><p class=\"ds-timeline-summary\">Role summary text.</p></li>",
+      "css": ".ds-timeline-item { position: relative; padding-left: 32px; padding-bottom: 48px; border-left: 1px solid #26262a; } .ds-timeline-dot { position: absolute; left: -5px; top: 6px; width: 10px; height: 10px; border-radius: 9999px; border: 1px solid #f5a623; background: #0a0a0b; } .ds-timeline-title { font-family: Archivo, sans-serif; font-size: 16px; font-weight: 600; color: #ededef; } .ds-timeline-period { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8a8a93; } .ds-timeline-summary { margin-top: 12px; font-family: Archivo, sans-serif; font-size: 14px; line-height: 1.6; color: #8a8a93; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Terminal Session",
+    "overview": "The site reads as a live shell session left open on a dark screen: a monospace prompt line (\"~ $\" Senior Full-Stack AI Engineer) with a blinking cursor opens the page, and every section label, metric, and meta value afterward is set in the same mono voice, as if it were printed by the same process. The single warm accent, terminal amber, is the signal color of that session, the thing on screen that means \"this is live, this is real\" against an otherwise near-black, hairline-bordered ground.\n\nThe philosophy is restraint as credibility. This is the portfolio of someone who builds production infrastructure, so it deliberately avoids the gradient-heavy, drop-shadow-stacked \"AI startup\" landing-page look: no shadows, no gradients beyond one soft ambient glow, no decorative motion beyond a cursor blink and a scroll reveal. Every visual choice is legible as something a backend/infra engineer would actually ship: flat surfaces, hairline borders, a type system built from exactly two faces used for exactly two jobs. The confirmed anti-reference is generic SaaS marketing gloss; if a treatment would look at home on a startup's Series A launch page, it does not belong here.\n\nButtons, cards, and inputs are quiet and precise: minimal radius, one hairline border, no shadow, and a state change on hover rather than a lift. Nothing performs; everything states a fact.",
+    "keyCharacteristics": [
+      "Monospace-as-instrumentation: JetBrains Mono is reserved for labels, meta, and data readouts, never body prose.",
+      "One accent, used often: terminal amber marks anything actionable or noteworthy, not rationed to a rare highlight.",
+      "Depth via border escalation, not shadow: hairline → stronger hairline → amber, never elevation.",
+      "Flat, dark ground throughout; the only warmth is the accent and one soft ambient glow behind the portrait."
+    ],
+    "rules": [
+      { "name": "The Signal Color Rule", "body": "Terminal Amber is not a rare accent rationed to one hero moment; it is the system's status light, and it is allowed to repeat: every eyebrow label, every metric value, every link and primary CTA carries it. What keeps it from feeling loud is that nothing else competes with it: no secondary hue, no gradients, no colored surfaces.", "section": "colors" },
+      { "name": "The Border-Depth Rule", "body": "Hierarchy and interactivity are communicated by border-color escalation — Hairline at rest, Hairline Strong on hover/emphasis, Terminal Amber on active/selected — never by shadow or elevation. If a component needs to \"come forward,\" give its border more contrast, not more shadow.", "section": "elevation" },
+      { "name": "The Mono-Is-Data Rule", "body": "If JetBrains Mono is set, the content it wraps must be something a machine could have printed: a label, a date, a stat, a path-like piece of meta. The moment mono starts carrying a sentence of prose, the terminal metaphor breaks.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Cards, chips, buttons, and panels are flat at rest. The only surfaces allowed a shadow are the portrait (physical object); hover and emphasis states change border color, not elevation.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set anything \"printed by the system\" — labels, dates, stats, meta — in JetBrains Mono; reserve Archivo for anything a person is saying.",
+      "Do use Terminal Amber liberally for signal (labels, links, CTAs, metrics); it is the system's one accent and it is meant to repeat.",
+      "Do escalate hierarchy through border color (Hairline → Hairline Strong → Amber), not shadow.",
+      "Do keep every bounded surface flat with a single hairline border; the portrait's shadow-2xl is the one confirmed exception, not a precedent.",
+      "Do keep the hero's grid-wash texture unique to the hero; it is a one-time accent, not a repeatable background pattern."
+    ],
+    "donts": [
+      "Don't introduce a second accent hue or a gradient background; the one-accent, flat-ground identity is the point.",
+      "Don't add drop shadows to cards, chips, or buttons to imply elevation; use the Border-Depth Rule instead.",
+      "Don't set body prose in JetBrains Mono, or a label/meta value in Archivo — the two faces are functionally, not just aesthetically, separated.",
+      "Don't restyle the Toptal badge to match this system; it is confirmed as an intentional exception, kept in Toptal's own brand colors.",
+      "Don't invent a use for surface-hi or accent-dim without confirming the specific state they should represent first; they are declared tokens, not yet assigned a role."
+    ]
+  }
+}

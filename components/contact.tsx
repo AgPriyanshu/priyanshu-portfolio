@@ -3,7 +3,8 @@ import { Section } from "@/components/ui/section";
 
 const CHANNELS = [
   { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-  { label: "GitHub", value: "View profile", href: links.github, external: true },
+  { label: "Toptal", value: "View profile", href: links.toptal, external: true },
+  { label: "GitHub", value: "AgPriyanshu", href: links.github, external: true },
   { label: "LinkedIn", value: "Connect", href: links.linkedin, external: true },
   { label: "Résumé", value: "Download PDF", href: profile.resume, download: true },
 ];
@@ -12,37 +13,42 @@ export function Contact() {
   return (
     <Section id="contact">
       <div className="contact rounded-xl border border-line bg-surface p-8 sm:p-12">
-        <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-          {profile.availability}
-        </p>
+        <div>
+          <div>
+            <p className="flex items-start gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+              <span className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+              <span>{profile.availability}</span>
+            </p>
 
-        <h2 className="mt-5 max-w-2xl text-3xl font-semibold tracking-tight text-text sm:text-4xl">
-          Tell me what you&apos;re building.
-        </h2>
+            <h2 className="mt-5 max-w-2xl text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+              Tell me what you&apos;re building.
+            </h2>
 
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
-          Whether it&apos;s an AI product that needs to hold up in production, a backend
-          that&apos;s outgrown its architecture, or a team that needs technical direction —
-          send me the problem and I&apos;ll tell you honestly whether I&apos;m the right fit.
-        </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+              Whether it&apos;s an AI product that needs to hold up in production, a
+              backend that&apos;s outgrown its architecture, or a team that needs technical
+              direction, send me the problem and I&apos;ll tell you honestly whether
+              I&apos;m the right fit.
+            </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href={links.call || `mailto:${profile.email}`}
-            className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
-          >
-            Book a call
-          </a>
-          <a
-            href={`mailto:${profile.email}`}
-            className="rounded-md border border-line-hi px-5 py-2.5 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent"
-          >
-            Email me
-          </a>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={links.call || `mailto:${profile.email}`}
+                className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
+              >
+                Book a call
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="rounded-md border border-line-hi px-5 py-2.5 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent"
+              >
+                Email me
+              </a>
+            </div>
+          </div>
         </div>
 
-        <dl className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-4">
+        <dl className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
           {CHANNELS.map((channel) => (
             <div key={channel.label}>
               <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">

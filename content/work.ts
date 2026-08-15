@@ -1,4 +1,4 @@
-// Case studies. Client names are deliberately anonymized — see README.
+// Case studies. Client names are deliberately anonymized. See README.
 
 export type WorkSection = {
   heading: string;
@@ -30,20 +30,20 @@ export const work: readonly WorkItem[] = [
     sections: [
       {
         heading: "The starting point",
-        body: "I joined Aereo as one of the founding engineering members. There was no platform yet — no frontend architecture, no processing pipeline, no deployment story. Over the following four years I helped build all three, and the architecture decisions made in those first months are still the ones the team works inside today.",
+        body: "I joined Aereo as one of the founding engineering members. There was no platform yet: no frontend architecture, no processing pipeline, no deployment story. Over the following four years I helped build all three, and the architecture decisions made in those first months are still the ones the team works inside today.",
       },
       {
         heading: "What I built in the first year",
         bullets: [
           "Foundational frontend architecture, later adopted as the team-wide engineering standard.",
           "The team's first private npm module (@aus-platform/cesium) for scalable geospatial frontend development.",
-          "Terrain tile generation systems, COG generators, MBTiles extraction workflows, and vector tile servers — benchmarking EC2 instance types for the performance-per-cost tradeoff rather than guessing.",
+          "Terrain tile generation systems, COG generators, MBTiles extraction workflows, and vector tile servers, benchmarking EC2 instance types for the performance-per-cost tradeoff rather than guessing.",
           "Foundational event-driven AWS Batch job orchestration, and an S3-to-S3 export Lambda enabling ORI/DSM data portability across processing and analytics platforms.",
         ],
       },
       {
         heading: "Then making it survive real customers",
-        body: "Building v1 is the easy half. The platform then had to hold up under enterprise procurement, government data residency rules, and customers whose sites had no reliable internet. I single-handedly managed infrastructure communication and the v1 rollout for a major steel enterprise, implementing self-hosted geospatial delivery that satisfied their data residency requirements — a deployment that would otherwise have been blocked outright.",
+        body: "Building v1 is the easy half. The platform then had to hold up under enterprise procurement, government data residency rules, and customers whose sites had no reliable internet. I single-handedly managed infrastructure communication and the v1 rollout for a major steel enterprise, implementing self-hosted geospatial delivery that satisfied their data residency requirements, a deployment that would otherwise have been blocked outright.",
       },
       {
         heading: "Shipping a second product on top",
@@ -51,7 +51,7 @@ export const work: readonly WorkItem[] = [
       },
       {
         heading: "Why this matters if you're hiring",
-        body: "Most engineers you can hire have worked inside a product that already existed. If yours doesn't exist yet — or exists as a prototype that won't survive its first real customer — the relevant question is whether someone has carried that specific weight before: choosing the architecture, building it, and then being there when enterprise customers stress it. I have, once, all the way through.",
+        body: "Most engineers you can hire have worked inside a product that already existed. If yours doesn't exist yet, or exists as a prototype that won't survive its first real customer, the relevant question is whether someone has carried that specific weight before: choosing the architecture, building it, and then being there when enterprise customers stress it. I have, once, all the way through.",
       },
     ],
   },
@@ -67,14 +67,14 @@ export const work: readonly WorkItem[] = [
     sections: [
       {
         heading: "Problem",
-        body: "Mining customers in the Gulf region needed the full analytics platform, but security policy ruled out any public cloud dependency. The product assumed AWS everywhere — object storage, batch compute, managed databases. Without an answer, these deals could not close.",
+        body: "Mining customers in the Gulf region needed the full analytics platform, but security policy ruled out any public cloud dependency. The product assumed AWS everywhere: object storage, batch compute, managed databases. Without an answer, these deals could not close.",
       },
       {
         heading: "Constraints",
         bullets: [
           "Fully air-gapped: no outbound internet at runtime, no cloud control plane.",
           "Customer-operated hardware with no cloud-native managed services available.",
-          "The same codebase had to keep serving existing cloud customers — a fork was not acceptable.",
+          "The same codebase had to keep serving existing cloud customers, so a fork was not acceptable.",
         ],
       },
       {
@@ -104,7 +104,7 @@ export const work: readonly WorkItem[] = [
     sections: [
       {
         heading: "Problem",
-        body: "Enterprise customers wanted AI assistance over their geospatial data — natural-language querying, automated hazard and risk analysis, detection workflows. Two things made this harder than a typical LLM feature: the answers had to be trustworthy enough to act on operationally, and for on-premise customers there was no cloud inference endpoint to call.",
+        body: "Enterprise customers wanted AI assistance over their geospatial data: natural-language querying, automated hazard and risk analysis, detection workflows. Two things made this harder than a typical LLM feature: the answers had to be trustworthy enough to act on operationally, and for on-premise customers there was no cloud inference endpoint to call.",
       },
       {
         heading: "Constraints",
@@ -142,7 +142,7 @@ export const work: readonly WorkItem[] = [
     sections: [
       {
         heading: "Problem",
-        body: "The distributed photogrammetry pipeline handled workflows of 50,000+ high-resolution images, and cost grew in step with usage. Worse, the largest jobs — 50GB+ orthomosaic processing — were failing outright in production, which meant the biggest customers hit the worst reliability.",
+        body: "The distributed photogrammetry pipeline handled workflows of 50,000+ high-resolution images, and cost grew in step with usage. Worse, the largest jobs, 50GB+ orthomosaic processing, were failing outright in production, which meant the biggest customers hit the worst reliability.",
       },
       {
         heading: "Constraints",
@@ -154,7 +154,7 @@ export const work: readonly WorkItem[] = [
       },
       {
         heading: "What I built",
-        body: "I redesigned the distributed synchronization pipelines around multiprocessing, threaded workers, and direct S3 streaming — eliminating the EFS caching layer entirely rather than trying to tune it. Data moves straight between S3 and the workers, so the intermediate storage tier and its cost disappear together.",
+        body: "I redesigned the distributed synchronization pipelines around multiprocessing, threaded workers, and direct S3 streaming, eliminating the EFS caching layer entirely rather than trying to tune it. Data moves straight between S3 and the workers, so the intermediate storage tier and its cost disappear together.",
         bullets: [
           "Direct S3 streaming replacing EFS-backed caching.",
           "Multiprocessing and threaded worker orchestration for parallel throughput.",
@@ -195,7 +195,7 @@ export const work: readonly WorkItem[] = [
           "Terraform IaC from scratch covering ECS, RDS Multi-AZ, EC2, CloudFront, NAT Gateway, and Secrets Manager.",
           "Hardened the production AWS network with private subnets, jump servers, and IAM policies eliminating public access exposure.",
           "Reusable multi-environment provisioning workflows wired into CI/CD deployment.",
-          "Autoscaled self-hosted GitLab Runner infrastructure sustaining 10–15 parallel pipelines.",
+          "Autoscaled self-hosted GitLab Runner infrastructure sustaining 10 to 15 parallel pipelines.",
           "End-to-end testing infrastructure with dedicated CI/CD integration, catching regressions before enterprise releases.",
         ],
       },
@@ -217,13 +217,13 @@ export const work: readonly WorkItem[] = [
     sections: [
       {
         heading: "Scope",
-        body: "At SDE-3 I lead engineering execution across three pods — Aereo Cloud Web, Aereo Go Mobile, and the Infrastructure Platform team — covering 10 engineers plus a Data Science team. That means owning architecture and technical direction across backend, frontend, and platform simultaneously, and being accountable for cross-functional delivery rather than for my own output alone.",
+        body: "At SDE-3 I lead engineering execution across three pods (Aereo Cloud Web, Aereo Go Mobile, and the Infrastructure Platform team) covering 10 engineers plus a Data Science team. That means owning architecture and technical direction across backend, frontend, and platform simultaneously, and being accountable for cross-functional delivery rather than for my own output alone.",
       },
       {
         heading: "How I actually run a team",
         bullets: [
           "Architecture and technical direction set explicitly, so engineers can make local decisions without waiting on me.",
-          "Cross-functional delivery coordinated across backend, mobile, frontend, DevOps, and Data Science — the Aereo Go launch ran this way end to end.",
+          "Cross-functional delivery coordinated across backend, mobile, frontend, DevOps, and Data Science. The Aereo Go launch ran this way end to end.",
           "Hiring and interviewing across both SDE and DevOps pipelines.",
           "Structured onboarding built through Aereo LMS, so ramp-up does not depend on who happens to be free that week.",
           "Mentoring across the SDE-1 to SDE-3 range, including engineers who have since taken ownership of their own areas.",
@@ -235,7 +235,7 @@ export const work: readonly WorkItem[] = [
       },
       {
         heading: "What this looks like for you",
-        body: "This is the profile to hire when you have engineers but no technical direction, when a team needs to ship something cross-functional against a deadline, or when you want someone who can both design the architecture and get a team to build it. Fractional tech lead, engineering manager for an in-house team, or lead of an assembled pod — I've done the equivalent of all three.",
+        body: "This is the profile to hire when you have engineers but no technical direction, when a team needs to ship something cross-functional against a deadline, or when you want someone who can both design the architecture and get a team to build it. Fractional tech lead, engineering manager for an in-house team, or lead of an assembled pod. I've done the equivalent of all three.",
       },
     ],
   },

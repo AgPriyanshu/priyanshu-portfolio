@@ -18,6 +18,14 @@ export function SiteFooter() {
             Email
           </a>
           <a
+            href={links.toptal}
+            target="_blank"
+            rel="noreferrer"
+            className="text-muted transition-colors hover:text-accent"
+          >
+            Toptal
+          </a>
+          <a
             href={links.github}
             target="_blank"
             rel="noreferrer"

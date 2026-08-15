@@ -8,7 +8,7 @@ type RevealProps = {
 };
 
 // Reduced-motion is handled in globals.css, which collapses the transition
-// duration — the observer still runs, the reveal just snaps instead of animating.
+// duration. The observer still runs, the reveal just snaps instead of animating.
 export function Reveal({ children, delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);

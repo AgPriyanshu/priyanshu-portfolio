@@ -1,7 +1,7 @@
 # priyanshuagarwal.dev
 
 Portfolio site positioning Priyanshu Agarwal as a **Senior Full-Stack AI Engineer** for Toptal
-engagements. Static Next.js export — no server, no database, deploys anywhere.
+engagements. Static Next.js export: no server, no database, deploys anywhere.
 
 ## Stack
 
@@ -30,23 +30,22 @@ sitemap entry, landing-page card, and cross-links all generate from it.
 `content/site.ts` has `TODO(priyanshu)` markers on every placeholder. The site builds and looks
 finished without them, but these are wrong until you replace them:
 
-- **`links.github` / `links.linkedin`** — currently bare domains that go nowhere useful.
-- **`links.call`** — a Cal.com (or similar) booking URL. Until set, every "Book a call" button
+- **`links.github` / `links.linkedin`**: set to the real profiles.
+- **`links.call`**: a Cal.com (or similar) booking URL. Until set, every "Book a call" button
   falls back to `mailto:`. That fallback is fine to ship; a real booking link converts better.
-- **`links.toptal`** — Toptal profile, once it exists.
-- **`SITE_URL`** — currently `https://priyanshuagarwal.dev`. Canonical URLs, OG tags, the sitemap,
+- **`SITE_URL`**: currently `https://priyanshuagarwal.dev`. Canonical URLs, OG tags, the sitemap,
   and JSON-LD all derive from it, so set it before the first deploy.
 
 Two judgement calls worth a deliberate decision:
 
 1. **The patent link** points at Google Drive. It must be shared as *"anyone with the link"* or
-   visitors hit a request-access wall — which looks worse than having no link at all. Check it in
+   visitors hit a request-access wall, which looks worse than having no link at all. Check it in
    a private window. A public patent-office URL would be strictly better if one exists.
 2. **Client names are anonymized.** The résumé names Coal India, Tata Steel, and the UAE mining
    customer; the site says "a state-owned mining enterprise", "a major steel enterprise", and
    "Gulf region". A public page is a wider audience than a résumé you hand over deliberately. If
    you're confident these are fine to publish, search `content/work.ts` and `content/site.ts` and
-   swap them in — named clients are more persuasive.
+   swap them in. Named clients are more persuasive.
 
 ## Assets
 
@@ -69,5 +68,5 @@ configuration. Any static host (Netlify, Cloudflare Pages, S3 + CloudFront) serv
 ## Measured
 
 Lighthouse on the production export: **performance 96, accessibility 100, best practices 100,
-SEO 100**. CLS 0. Keep it that way — a slow site from an infrastructure engineer argues against
+SEO 100**. CLS 0. Keep it that way, because a slow site from an infrastructure engineer argues against
 the whole pitch.

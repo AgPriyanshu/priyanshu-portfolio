@@ -9,7 +9,7 @@ export function Experience() {
       <SectionHeading
         label="Experience"
         title="Founding engineer → engineering lead"
-        intro="Four years at one company, from the first commits through enterprise scale — which means I've had to live with my own architecture decisions."
+        intro="Four years at one company, from the first commits through enterprise scale, which means I've had to live with my own architecture decisions."
       />
 
       <ol className="mt-12 border-l border-line">

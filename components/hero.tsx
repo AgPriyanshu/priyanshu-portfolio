@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { profile, links } from "@/content/site";
+import { ToptalBadge } from "@/components/toptal-badge";
 
 export function Hero() {
   return (
@@ -67,7 +68,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero-portrait flex justify-center lg:justify-end">
+        <div className="hero-portrait flex flex-col items-center gap-8 lg:items-end">
           <div className="relative">
             <div
               aria-hidden
@@ -89,6 +90,8 @@ export function Hero() {
               />
             </picture>
           </div>
+
+          <ToptalBadge />
         </div>
       </div>
     </div>

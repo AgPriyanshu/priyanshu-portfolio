@@ -1,6 +1,6 @@
 // Single source of truth for every fact on the site. Edit here, not in components.
 
-// TODO(priyanshu): fill these in — placeholders are clearly marked and must not ship.
+// TODO(priyanshu): fill these in. Placeholders are clearly marked and must not ship.
 export const SITE_URL = "https://priyanshuagarwal.dev";
 
 export const profile = {
@@ -20,14 +20,14 @@ export const profile = {
     "LLM orchestration, distributed backends, and the cloud infrastructure under them.",
   // The line that actually sells.
   pitch:
-    "Founding engineer at Aereo — took the platform from zero to enterprise scale. Now leading 10 engineers.",
+    "Founding engineer at Aereo. Took the platform from zero to enterprise scale, and now lead 10 engineers.",
   credentials: ["Bengaluru, India", "Remote-friendly"],
 } as const;
 
 export const links = {
   github: "https://github.com/AgPriyanshu",
   linkedin: "https://www.linkedin.com/in/priyanshu-agarwal-17b806161/",
-  toptal: "", // TODO(priyanshu): Toptal profile URL once live
+  toptal: "https://www.toptal.com/developers/resume/priyanshu-agarwal2#5jALxJ",
   call: "", // TODO(priyanshu): Cal.com or similar booking link
 } as const;
 
@@ -62,22 +62,22 @@ export const metrics = [
 export const services = [
   {
     title: "0→1 product delivery",
-    body: "Taking a product from nothing to paying enterprise customers — frontend, backend, infrastructure, mobile launch, and the DevOps to keep it running. I've done this once end to end and then scaled it.",
+    body: "Taking a product from nothing to paying enterprise customers: frontend, backend, infrastructure, mobile launch, and the DevOps to keep it running. I've done this once end to end and then scaled it.",
     tags: ["Product architecture", "Full-stack", "Enterprise rollout"],
   },
   {
     title: "AI systems that survive production",
-    body: "RAG pipelines, LangGraph agent orchestration, deterministic inference orchestration, and context management for constrained-context LLM systems — built to run reliably, not just demo well.",
+    body: "RAG pipelines, LangGraph agent orchestration, deterministic inference orchestration, and context management for constrained-context LLM systems. Built to run reliably, not just demo well.",
     tags: ["LangChain", "LangGraph", "RAG", "vLLM", "pgvector"],
   },
   {
     title: "Distributed backends & data platforms",
-    body: "Python, Django, and FastAPI services with async workflows, event-driven processing, and AWS Batch orchestration — designed for throughput at 50,000+ item scale without the cost curve to match.",
+    body: "Python, Django, and FastAPI services with async workflows, event-driven processing, and AWS Batch orchestration, designed for throughput at 50,000+ item scale without the cost curve to match.",
     tags: ["Python", "Django", "FastAPI", "AWS Batch", "PostgreSQL"],
   },
   {
     title: "Cloud infrastructure & deployment",
-    body: "Terraform from scratch, Kubernetes, hardened AWS networking, and CI/CD that holds up — including fully air-gapped on-premise deployments for enterprises that can't use public cloud.",
+    body: "Terraform from scratch, Kubernetes, hardened AWS networking, and CI/CD that holds up, including fully air-gapped on-premise deployments for enterprises that can't use public cloud.",
     tags: ["Terraform", "Kubernetes", "AWS", "Docker", "GitLab CI/CD"],
   },
   {
@@ -91,10 +91,10 @@ export const experience = [
   {
     company: "Aereo",
     role: "Senior Software Development Engineer (SDE-3)",
-    period: "Jul 2024 — Present",
+    period: "Jul 2024 - Present",
     location: "Bengaluru, Karnataka",
     summary:
-      "Lead engineering execution across Aereo Cloud Web, Aereo Go Mobile, and the Infrastructure Platform team — 10 engineers plus a Data Science team — driving architecture, technical direction, and cross-functional delivery.",
+      "Lead engineering execution across Aereo Cloud Web, Aereo Go Mobile, and the Infrastructure Platform team, covering 10 engineers plus a Data Science team, driving architecture, technical direction, and cross-functional delivery.",
     highlights: [
       "Led and shipped Aereo Go v1, the company's first dedicated mobile product, from inception to production launch.",
       "Architected Aereo Cloud-in-a-Box for secure air-gapped enterprise deployments on Kubernetes-based on-premise infrastructure.",
@@ -105,7 +105,7 @@ export const experience = [
   {
     company: "Aereo",
     role: "Software Development Engineer (SDE-2)",
-    period: "May 2022 — Jul 2024",
+    period: "May 2022 - Jul 2024",
     location: "Bengaluru, Karnataka",
     summary:
       "Scaled the platform to major enterprise customers while rebuilding the infrastructure and processing pipelines underneath it.",
@@ -113,13 +113,13 @@ export const experience = [
       "Delivered 10+ major features in 3 months for enterprise onboarding of a state-owned mining enterprise.",
       "Reduced terrain-processing AWS costs by 90% by redesigning distributed synchronization pipelines.",
       "Architected and deployed Terraform IaC from scratch covering ECS, RDS Multi-AZ, EC2, CloudFront, NAT Gateway, and Secrets Manager.",
-      "Improved deployment turnaround by 50% with autoscaled GitLab Runner infrastructure sustaining 10–15 parallel pipelines.",
+      "Improved deployment turnaround by 50% with autoscaled GitLab Runner infrastructure sustaining 10 to 15 parallel pipelines.",
     ],
   },
   {
     company: "Aereo",
-    role: "Software Development Engineer (SDE-1) — founding engineering member",
-    period: "Sep 2021 — May 2022",
+    role: "Software Development Engineer (SDE-1), founding engineering member",
+    period: "Sep 2021 - May 2022",
     location: "Bengaluru, Karnataka",
     summary:
       "Joined at the start and built the platform from scratch, establishing the architecture the team still works in.",
@@ -133,7 +133,7 @@ export const experience = [
   {
     company: "SalesHandy",
     role: "Software Engineer",
-    period: "Jan 2021 — Aug 2021",
+    period: "Jan 2021 - Aug 2021",
     location: "Ahmedabad, Gujarat",
     summary:
       "Backend APIs and distributed campaign management workflows for a high-traffic SaaS product.",
@@ -155,7 +155,7 @@ export const patent = {
 } as const;
 
 export const award = {
-  title: "Spotlight Award — Aereo",
+  title: "Spotlight Award, Aereo",
   detail:
     "Recognized for contributions to backend scalability, distributed systems reliability, and enterprise platform delivery.",
   date: "Sep 2022",
@@ -189,5 +189,5 @@ export const techStack = [
 export const education = {
   school: "S.G.T.B Khalsa College, Delhi",
   degree: "B.Sc (Hons) Computer Science",
-  period: "Jul 2017 — Oct 2020",
+  period: "Jul 2017 - Oct 2020",
 } as const;
